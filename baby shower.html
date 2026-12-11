@@ -1,0 +1,333 @@
+
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Baby Shower Decoration | श्री जगदंबा</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #fff8f5;
+    color: #333;
+}
+
+header {
+    background: #701c36;
+    color: white;
+    text-align: center;
+    padding: 22px 10px;
+}
+
+header h1 {
+    font-size: 24px;
+    margin-bottom: 8px;
+}
+
+.hero {
+    background: linear-gradient(135deg, #8b294c, #d58a9d);
+    color: white;
+    text-align: center;
+    padding: 45px 15px;
+}
+
+.hero h2 {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.hero p {
+    line-height: 1.7;
+}
+
+.gallery-section {
+    max-width: 1200px;
+    margin: auto;
+    padding: 30px 15px;
+}
+
+.gallery-section h2 {
+    text-align: center;
+    color: #801f40;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #666;
+    margin-bottom: 25px;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.photo-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px #0002;
+    text-align: center;
+    padding-bottom: 15px;
+}
+
+.photo-card img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    display: block;
+    cursor: pointer;
+}
+
+.photo-card h3 {
+    color: #801f40;
+    font-size: 16px;
+    margin: 12px 5px;
+}
+
+.photo-card a {
+    display: inline-block;
+    background: #168c45;
+    color: white;
+    text-decoration: none;
+    padding: 10px 15px;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.photo-card a:hover {
+    background: #106b34;
+}
+
+.viewer {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    inset: 0;
+    background: #000e;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+
+.viewer img {
+    max-width: 95%;
+    max-height: 85vh;
+    object-fit: contain;
+}
+
+.close {
+    position: absolute;
+    top: 15px;
+    right: 25px;
+    color: white;
+    font-size: 40px;
+    cursor: pointer;
+}
+
+.contact {
+    text-align: center;
+    background: #f6e1e7;
+    padding: 35px 15px;
+    margin-top: 30px;
+}
+
+.contact h2 {
+    color: #801f40;
+    margin-bottom: 12px;
+}
+
+.contact p {
+    line-height: 1.7;
+    margin-bottom: 18px;
+}
+
+.whatsapp-main {
+    display: inline-block;
+    background: #168c45;
+    color: white;
+    padding: 13px 22px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.back {
+    display: inline-block;
+    margin-top: 20px;
+    color: #801f40;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+footer {
+    background: #701c36;
+    color: white;
+    text-align: center;
+    padding: 18px 10px;
+    line-height: 1.7;
+}
+
+@media(max-width: 800px) {
+    .gallery {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .photo-card img {
+        height: 190px;
+    }
+}
+
+@media(max-width: 480px) {
+    .photo-card img {
+        height: 155px;
+    }
+
+    .photo-card h3 {
+        font-size: 14px;
+    }
+
+    .photo-card a {
+        font-size: 12px;
+        padding: 9px 8px;
+    }
+
+    .hero h2 {
+        font-size: 24px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>श्री जगदंबा फुल भंडार</h1>
+    <p>व इव्हेंट डेकोरेशन | छत्रपती संभाजीनगर</p>
+</header>
+
+<section class="hero">
+    <h2>Baby Shower Decoration</h2>
+    <p>
+        आपल्या आनंदाच्या क्षणाला बनवा आणखी खास!<br>
+        सुंदर आणि आकर्षक Baby Shower Decoration.
+    </p>
+</section>
+
+<section class="gallery-section">
+    <h2>आमचे Baby Shower Designs</h2>
+    <p class="subtitle">
+        तुमच्या आवडीचा फोटो निवडा आणि WhatsApp वर माहिती मिळवा.
+    </p>
+
+    <div class="gallery" id="gallery"></div>
+</section>
+
+<div class="viewer" id="imageViewer" onclick="closeImage()">
+    <span class="close">&times;</span>
+    <img id="fullImage" src="" alt="Full Size Image">
+</div>
+
+<section class="contact">
+    <h2>तुमच्या कार्यक्रमासाठी बुकिंग करा!</h2>
+    <p>
+        Baby Shower Decoration साठी आजच संपर्क करा.<br>
+        श्री जगदंबा फुल भंडार व इव्हेंट डेकोरेशन
+    </p>
+
+    <a class="whatsapp-main"
+       href="https://wa.me/918806298182?text=मला%20Baby%20Shower%20Decoration%20साठी%20बुकिंग%20करायचे%20आहे"
+       target="_blank">
+       WhatsApp वर संपर्क करा
+    </a>
+
+    <br>
+
+    <a class="back" href="index.html">
+        ← मुख्य वेबसाइटवर परत जा
+    </a>
+</section>
+
+<footer>
+    <p>© 2026 श्री जगदंबा फुल भंडार व इव्हेंट डेकोरेशन</p>
+    <p>छत्रपती संभाजीनगर</p>
+</footer>
+
+<script>
+const photos = [
+    "baby shower 1.jpg",
+    "baby shower 2.jpg",
+    "baby shower 3.jpg",
+    "baby shower 4.jpg",
+    "baby shower 5.jpg",
+    "baby shower 6.jpg",
+    "baby shower 7.jpg",
+    "baby shower 8.jpg",
+    "baby shower 9_1.jpg",
+    "baby shower 10.jpg"
+];
+
+const gallery = document.getElementById("gallery");
+
+photos.forEach(function(photo, index) {
+
+    const photoNumber = index + 1;
+
+    const imagePath = encodeURIComponent(photo);
+
+    const message = encodeURIComponent(
+        "नमस्कार, मला Baby Shower Decoration फोटो नंबर " +
+        photoNumber + " बद्दल माहिती आणि किंमत हवी आहे."
+    );
+
+    const card = document.createElement("div");
+    card.className = "photo-card";
+
+    card.innerHTML = `
+        <img
+            src="${imagePath}"
+            alt="Baby Shower Design ${photoNumber}"
+            onclick="openImage(this.src)"
+        >
+
+        <h3>Baby Shower Design ${photoNumber}</h3>
+
+        <a
+            href="https://wa.me/918806298182?text=${message}"
+            target="_blank">
+            WhatsApp चौकशी
+        </a>
+    `;
+
+    gallery.appendChild(card);
+});
+
+function openImage(src) {
+    document.getElementById("imageViewer").style.display = "flex";
+    document.getElementById("fullImage").src = src;
+}
+
+function closeImage() {
+    document.getElementById("imageViewer").style.display = "none";
+    document.getElementById("fullImage").src = "";
+}
+
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") {
+        closeImage();
+    }
+});
+</script>
+
+</body>
+</html>
