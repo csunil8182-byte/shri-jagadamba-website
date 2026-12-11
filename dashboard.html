@@ -1105,6 +1105,139 @@ target="_blank" rel="noopener">
 📸 OWNER ID
 </a>
 
-<a class="social-btn facebook-btn"
-href="https://www.facebook.com/share/19SFcKX1ve/"
-target="_blank" rel=
+<a class="social-btn email-btn"
+href="mailto:csunil8182@gmail.com">
+✉️ Email करा
+</a>
+
+</div>
+</div>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+<h3>🌸 श्री जगदंबा फुल भंडार व इव्हेंट डेकोरेशन</h3>
+
+<p>Fresh Flowers • पूजा सामग्री • Event Decoration</p>
+
+<p>📍 बीड बायपास रोड, बाळापूर, छत्रपती संभाजीनगर</p>
+
+<p>📞 8806298182</p>
+
+<p>© 2026 Shri Jagadamba. All Rights Reserved.</p>
+
+</footer>
+
+<!-- FLOATING BUTTONS -->
+
+<div class="floating-buttons">
+
+<a class="float-btn float-whatsapp"
+href="https://wa.me/918806298182"
+target="_blank" rel="noopener"
+aria-label="WhatsApp">💬</a>
+
+<a class="float-btn float-call"
+href="tel:8806298182"
+aria-label="Call">📞</a>
+
+</div>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+// MOBILE MENU
+
+const menuToggle = document.getElementById("menuToggle");
+const mainNav = document.getElementById("mainNav");
+
+menuToggle.addEventListener("click", function() {
+  const isOpen = mainNav.classList.toggle("show");
+  menuToggle.textContent = isOpen ? "✕" : "☰";
+  menuToggle.setAttribute("aria-expanded", isOpen);
+});
+
+mainNav.querySelectorAll("a").forEach(function(link) {
+  link.addEventListener("click", function() {
+    mainNav.classList.remove("show");
+    menuToggle.textContent = "☰";
+    menuToggle.setAttribute("aria-expanded", "false");
+  });
+});
+
+// SELECT SERVICE FROM BABY SHOWER CARD
+
+function selectBookingService(serviceName) {
+  document.getElementById("decorationType").value = serviceName;
+}
+
+// PREVENT PAST EVENT DATES
+
+const dateInput = document.getElementById("eventDate");
+const today = new Date();
+
+const localToday = new Date(
+  today.getTime() - today.getTimezoneOffset() * 60000
+).toISOString().split("T")[0];
+
+dateInput.min = localToday;
+
+// WHATSAPP BOOKING
+
+document.getElementById("jagdambaBooking")
+.addEventListener("submit", function(e) {
+
+  e.preventDefault();
+
+  const name = document.getElementById("customerName").value.trim();
+  const phone = document.getElementById("customerPhone").value.trim();
+  const decoration = document.getElementById("decorationType").value;
+  const date = document.getElementById("eventDate").value;
+  const time = document.getElementById("eventTime").value || "दिलेली नाही";
+  const location = document.getElementById("eventLocation").value.trim();
+  const budget = document.getElementById("eventBudget").value || "दिलेला नाही";
+  const details = document.getElementById("extraDetails").value.trim() || "नाही";
+
+  const shopWhatsApp = "918806298182";
+
+  if (!/^[0-9]{10}$/.test(phone)) {
+    alert("कृपया योग्य 10 अंकी मोबाईल नंबर टाका.");
+    return;
+  }
+
+  const message =
+`💐 *श्री जगदंबा - नवीन Online Booking* 💐
+
+👤 ग्राहकाचे नाव: ${name}
+📞 ग्राहकाचा मोबाईल: ${phone}
+
+🎉 डेकोरेशनचा प्रकार: ${decoration}
+📅 कार्यक्रमाची तारीख: ${date}
+🕒 कार्यक्रमाची वेळ: ${time}
+
+📍 कार्यक्रमाचे ठिकाण: ${location}
+💰 अंदाजे बजेट: ${budget}
+
+📝 अधिक माहिती:
+${details}
+
+धन्यवाद!
+*श्री जगदंबा फुल भंडार व इव्हेंट डेकोरेशन*
+छत्रपती संभाजीनगर`;
+
+  const whatsappURL =
+    "https://wa.me/" + shopWhatsApp +
+    "?text=" + encodeURIComponent(message);
+
+  window.location.href = whatsappURL;
+
+});
+
+</script>
+
+</body>
+</html>
+
